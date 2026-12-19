@@ -1,51 +1,39 @@
-from django.http import HttpResponse
-from django.urls import reverse
+from django.shortcuts import render
 
 
 def index(request):
-    about_url = reverse("about")
-    info_url = reverse("info_page", kwargs={"page_id": 2})
-
-    html = f"""
-    <h1>Главная</h1>
-    <p>Курс: Технологии разработки веб-приложений на Django.</p>
-    <p><a href="{about_url}">О проекте</a> (ссылка через reverse)</p>
-    <p><a href="{info_url}">Инфо #2</a> (reverse + kwargs)</p>
-    <ul>
-        <li><a href="/">Главная</a></li>
-        <li><a href="/about/">О проекте</a></li>
-        <li><a href="/contacts/">Контакты</a></li>
-        <li><a href="/info/1/">Инфо #1</a></li>
-    </ul>
-    """
-    return HttpResponse(html)
+    context = {
+        "quick_links": [
+            {"id": 1, "label": "Инфо #1"},
+            {"id": 2, "label": "Инфо #2"},
+            {"id": 3, "label": "Инфо #3"},
+        ],
+    }
+    return render(request, "pages/index.html", context)
 
 
 def about(request):
-    html = """
-    <h1>О проекте</h1>
-    <p><strong>ФИО:</strong> Федосеев Всеволод Сергеевич</p>
-    <p><strong>Группа:</strong> 15.07В-ПИ2у/25б</p>
-    <p>Учебный проект по Django. Практика 2: маршрутизация и views.</p>
-    <p><a href="/">На главную</a></p>
-    """
-    return HttpResponse(html)
+    context = {
+        "student_name": "Федосеев Всеволод Сергеевич",
+        "group_name": "15.07В-ПИ2у/25б",
+        "description": (
+            "Учебный проект по Django. "
+            "На практике 3 HTML вынесен в шаблоны, оформление — в CSS."
+        ),
+    }
+    return render(request, "pages/about.html", context)
 
 
 def contacts(request):
-    html = """
-    <h1>Контакты</h1>
-    <p>Email: student@example.edu</p>
-    <p>Telegram: @student_example</p>
-    <p><a href="/">На главную</a></p>
-    """
-    return HttpResponse(html)
+    context = {
+        "email": "student@example.edu",
+        "telegram": "@student_example",
+    }
+    return render(request, "pages/contacts.html", context)
 
 
 def info_page(request, page_id):
-    html = f"""
-    <h1>Информационная страница #{page_id}</h1>
-    <p>Параметр <code>page_id={page_id}</code>.</p>
-    <p><a href="/">На главную</a></p>
-    """
-    return HttpResponse(html)
+    context = {
+        "page_id": page_id,
+    }
+    return render(request, "pages/info_page.html", context)
