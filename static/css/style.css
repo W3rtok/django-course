@@ -134,3 +134,28 @@ main {
     padding: 0.2rem 0.6rem;
     cursor: pointer;
 }
+
+.post-likes {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1rem 0;
+}
+
+.like-count {
+    font-size: 1.1rem;
+    color: #c2185b;
+}
+
+.like-btn {
+    background: #c2185b;
+    color: #fff;
+    border: 0;
+    border-radius: 4px;
+    padding: 0.4rem 0.8rem;
+    cursor: pointer;
+}
+
+.like-btn:hover {
+    background: #9c1449;
+}

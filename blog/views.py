@@ -3,9 +3,10 @@ from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.text import slugify
+from django.views.decorators.http import require_POST
 
 from .forms import PostForm
-from .models import Post
+from .models import Post, PostLike
 
 
 def _unique_slug(title: str) -> str:
@@ -38,7 +39,29 @@ def post_list(request):
 
 def post_detail(request, slug):
     post = get_object_or_404(Post, slug=slug, is_published=True)
-    return render(request, "blog/post_detail.html", {"post": post})
+    likes_count = PostLike.objects.filter(post=post).count()
+    user_has_liked = False
+    if request.user.is_authenticated:
+        user_has_liked = PostLike.objects.filter(post=post, user=request.user).exists()
+    context = {
+        "post": post,
+        "likes_count": likes_count,
+        "user_has_liked": user_has_liked,
+    }
+    return render(request, "blog/post_detail.html", context)
+
+
+@login_required
+@require_POST
+def post_like_toggle(request, slug):
+    post = get_object_or_404(Post, slug=slug, is_published=True)
+    like, created = PostLike.objects.get_or_create(user=request.user, post=post)
+    if created:
+        messages.success(request, "Лайк поставлен.")
+    else:
+        like.delete()
+        messages.success(request, "Лайк убран.")
+    return redirect("blog:post_detail", slug=post.slug)
 
 
 @login_required

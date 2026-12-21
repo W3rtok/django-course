@@ -25,3 +25,28 @@ class Post(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class PostLike(models.Model):
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="post_likes",
+        verbose_name="Пользователь",
+    )
+    post = models.ForeignKey(
+        Post,
+        on_delete=models.CASCADE,
+        related_name="likes",
+        verbose_name="Запись",
+    )
+    created_at = models.DateTimeField("Создано", auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        unique_together = ("user", "post")
+        verbose_name = "лайк"
+        verbose_name_plural = "лайки"
+
+    def __str__(self):
+        return f"{self.user.username} — {self.post.title}"

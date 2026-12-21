@@ -16,6 +16,19 @@
     <div class="post-body">
         {{ post.content|linebreaks }}
     </div>
+    <div class="post-likes">
+        <span class="like-count">♥ {{ likes_count }}</span>
+        {% if user.is_authenticated %}
+            <form method="post" action="{% url 'blog:post_like_toggle' post.slug %}" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="like-btn">
+                    {% if user_has_liked %}Убрать лайк{% else %}Нравится{% endif %}
+                </button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}?next={{ request.path|urlencode }}">Войдите, чтобы поставить лайк</a>
+        {% endif %}
+    </div>
     <p><a href="{% url 'blog:post_list' %}">← К списку записей</a></p>
 </article>
 {% endblock %}
