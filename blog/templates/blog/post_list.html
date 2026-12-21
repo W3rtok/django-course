@@ -1,0 +1,36 @@
+{% extends "pages/base.html" %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<h1>{{ page_title }}</h1>
+
+{% if page_obj %}
+<ul class="post-list">
+    {% for post in page_obj %}
+    <li>
+        <h2>
+            <a href="{% url 'blog:post_detail' slug=post.slug %}">{{ post.title }}</a>
+        </h2>
+        <p class="meta">{{ post.created_at|date:"d.m.Y H:i" }}</p>
+        <p>{{ post.content|truncatewords:30 }}</p>
+    </li>
+    {% endfor %}
+</ul>
+
+{% if page_obj.has_other_pages %}
+<nav class="pagination">
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}">← Назад</a>
+    {% endif %}
+    <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">Вперёд →</a>
+    {% endif %}
+</nav>
+{% endif %}
+
+{% else %}
+<p>Пока нет опубликованных записей.</p>
+{% endif %}
+{% endblock %}

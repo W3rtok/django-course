@@ -46,3 +46,36 @@ main {
 .info-list li {
     margin-bottom: 0.5rem;
 }
+
+.post-list {
+    list-style: none;
+    padding: 0;
+}
+
+.post-list li {
+    background: #fff;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 4px;
+}
+
+.post-list .meta,
+.post-detail .meta {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.post-detail .post-body {
+    background: #fff;
+    padding: 1rem;
+    border-radius: 4px;
+    margin: 1rem 0;
+}
+
+.pagination {
+    margin-top: 1rem;
+}
+
+.pagination a {
+    margin: 0 0.5rem;
+}
