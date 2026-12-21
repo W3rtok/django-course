@@ -1,4 +1,5 @@
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.text import slugify
@@ -40,6 +41,7 @@ def post_detail(request, slug):
     return render(request, "blog/post_detail.html", {"post": post})
 
 
+@login_required
 def post_create(request):
     if request.method == "POST":
         form = PostForm(request.POST)
@@ -47,12 +49,10 @@ def post_create(request):
             post = form.save(commit=False)
             post.slug = _unique_slug(post.title)
             post.is_published = False
+            post.author = request.user
             post.save()
-            messages.success(
-                request,
-                "Запись сохранена как черновик. После проверки её опубликуют в админке.",
-            )
-            return redirect("blog:post_list")
+            messages.success(request, "Черновик сохранён.")
+            return redirect("blog:my_posts")
     else:
         form = PostForm()
 
@@ -60,4 +60,32 @@ def post_create(request):
         request,
         "blog/post_form.html",
         {"form": form, "page_title": "Новая запись"},
+    )
+
+
+@login_required
+def my_posts(request):
+    posts = Post.objects.filter(author=request.user).order_by("-created_at")
+    return render(request, "blog/my_posts.html", {"posts": posts})
+
+
+@login_required
+def post_edit(request, pk):
+    post = get_object_or_404(Post, pk=pk, author=request.user)
+    if request.method == "POST":
+        form = PostForm(request.POST, instance=post)
+        if form.is_valid():
+            updated = form.save(commit=False)
+            if updated.slug != post.slug:
+                updated.slug = _unique_slug(updated.title)
+            updated.save()
+            messages.success(request, "Запись обновлена.")
+            return redirect("blog:my_posts")
+    else:
+        form = PostForm(instance=post)
+
+    return render(
+        request,
+        "blog/post_form.html",
+        {"form": form, "page_title": "Редактирование", "post": post},
     )

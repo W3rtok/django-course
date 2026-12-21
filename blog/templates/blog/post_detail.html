@@ -6,6 +6,13 @@
 <article class="post-detail">
     <h1>{{ post.title }}</h1>
     <p class="meta">Опубликовано: {{ post.created_at|date:"d.m.Y H:i" }}</p>
+    <p class="meta">
+        {% if post.author %}
+            Автор: {{ post.author.username }}
+        {% else %}
+            Автор не указан
+        {% endif %}
+    </p>
     <div class="post-body">
         {{ post.content|linebreaks }}
     </div>

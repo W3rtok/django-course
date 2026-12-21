@@ -1,4 +1,7 @@
-from django.shortcuts import render
+from django.contrib.auth import login
+from django.shortcuts import redirect, render
+
+from .forms import SignUpForm
 
 
 def index(request):
@@ -37,3 +40,19 @@ def info_page(request, page_id):
         "page_id": page_id,
     }
     return render(request, "pages/info_page.html", context)
+
+
+def signup(request):
+    if request.user.is_authenticated:
+        return redirect("blog:post_list")
+
+    if request.method == "POST":
+        form = SignUpForm(request.POST)
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            return redirect("blog:post_list")
+    else:
+        form = SignUpForm()
+
+    return render(request, "registration/signup.html", {"form": form})

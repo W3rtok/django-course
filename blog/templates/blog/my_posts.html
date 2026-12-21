@@ -1,0 +1,34 @@
+{% extends "pages/base.html" %}
+
+{% block title %}Мои записи{% endblock %}
+
+{% block content %}
+<h1>Мои записи</h1>
+
+<p><a href="{% url 'blog:post_create' %}">+ Новая запись</a></p>
+
+{% if posts %}
+<table class="my-posts">
+    <thead>
+        <tr>
+            <th>Заголовок</th>
+            <th>Статус</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for post in posts %}
+        <tr>
+            <td>{{ post.title }}</td>
+            <td>
+                {% if post.is_published %}Опубликовано{% else %}Черновик{% endif %}
+            </td>
+            <td><a href="{% url 'blog:post_edit' pk=post.pk %}">Изменить</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>У вас пока нет записей.</p>
+{% endif %}
+{% endblock %}

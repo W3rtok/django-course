@@ -112,3 +112,25 @@ main {
     color: #b00020;
     margin-bottom: 1rem;
 }
+
+.my-posts {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+.my-posts th,
+.my-posts td {
+    padding: 0.5rem;
+    border-bottom: 1px solid #e0e0e0;
+    text-align: left;
+}
+
+.main-nav button {
+    background: #092e20;
+    color: #fff;
+    border: 1px solid #fff;
+    border-radius: 4px;
+    padding: 0.2rem 0.6rem;
+    cursor: pointer;
+}
