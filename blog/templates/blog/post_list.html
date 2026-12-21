@@ -4,6 +4,7 @@
 
 {% block content %}
 <h1>{{ page_title }}</h1>
+<p><a href="{% url 'blog:post_create' %}">+ Новая запись</a></p>
 
 {% if page_obj %}
 <ul class="post-list">
