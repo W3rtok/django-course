@@ -20,3 +20,6 @@ urlpatterns = [
     path("", include("pages.urls")),
     path("posts/", include("blog.urls")),
 ]
+
+handler404 = "pages.views.page_not_found"
+handler500 = "pages.views.server_error"

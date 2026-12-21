@@ -12,6 +12,9 @@ env/
 db.sqlite3
 db.sqlite3-journal
 
+# Collected static (prod build)
+staticfiles/
+
 # Environment variables
 .env
 
